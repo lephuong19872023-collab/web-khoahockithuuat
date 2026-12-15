@@ -10,7 +10,7 @@
    */
   const REMOTE_ENDPOINT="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
 ";
-  const FALLBACK_ENDPOINT="https://phuongoi-khoahockithuat.vercel.app/api/chat";
+  const FALLBACK_ENDPOINT="https://phuongoi-khoahockithuat.vercel.app/";
   const REQUEST_TIMEOUT_MS=12000;
 
   function resolveEndpoints(){

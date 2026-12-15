@@ -1,10 +1,16 @@
 "use strict";
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models";
+const FALLBACK_MODELS = [
+  "llama-3.1-8b-instant",
+  "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
+  "llama-3.3-70b-versatile"
+];
 const MAX_MESSAGE_LENGTH = 1200;
 const MAX_HISTORY_ITEMS = 12;
-const UPSTREAM_TIMEOUT_MS = 9000;
+const UPSTREAM_TIMEOUT_MS = 10000;
 
 const SYSTEM_PROMPT = [
   "Bạn là trợ lý đồng hành của dự án giáo dục \"Phượng ơi | Giữa miền rung động\".",
@@ -117,6 +123,88 @@ function sendJson(res, status, headers, payload) {
   res.status(status).send(payload === null ? "" : JSON.stringify(payload));
 }
 
+function buildModelQueue() {
+  const configured = (process.env.GROQ_MODEL || "").trim();
+  const list = configured ? [configured, ...FALLBACK_MODELS] : [...FALLBACK_MODELS];
+  return Array.from(new Set(list.filter(Boolean)));
+}
+
+function isModelUnavailable(status, detail) {
+  if (status === 404) return true;
+  if (status === 400 && /model|not exist|decommissioned|not found|access/i.test(detail)) return true;
+  return false;
+}
+
+async function discoverChatModel(apiKey, tried, signal) {
+  try {
+    const res = await fetch(GROQ_MODELS_URL, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal
+    });
+    if (!res.ok) return "";
+    const payload = await res.json();
+    const items = payload && Array.isArray(payload.data) ? payload.data : [];
+    for (const item of items) {
+      const id = item && typeof item.id === "string" ? item.id.trim() : "";
+      if (!id || tried.has(id)) continue;
+      if (/whisper|tts|playai|guard|safeguard|embed|vision-preview/i.test(id)) continue;
+      return id;
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+async function callGroqCompletion(apiKey, model, messages, signal) {
+  const upstreamRes = await fetch(GROQ_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      temperature: 0.65,
+      max_tokens: 512
+    }),
+    signal
+  });
+
+  if (!upstreamRes.ok) {
+    let detail = "";
+    try {
+      const errPayload = await upstreamRes.json();
+      const rawMsg = errPayload && errPayload.error && typeof errPayload.error.message === "string"
+        ? errPayload.error.message
+        : "";
+      detail = rawMsg.replace(/gsk_[A-Za-z0-9_-]+/g, "[redacted]").slice(0, 140);
+    } catch {
+      detail = "";
+    }
+    return { ok: false, status: upstreamRes.status, detail };
+  }
+
+  let data = null;
+  try {
+    data = await upstreamRes.json();
+  } catch {
+    data = null;
+  }
+
+  const reply = data
+    && Array.isArray(data.choices)
+    && data.choices[0]
+    && data.choices[0].message
+    && typeof data.choices[0].message.content === "string"
+    ? data.choices[0].message.content.trim()
+    : "";
+
+  return { ok: true, status: 200, reply };
+}
+
 module.exports = async function handler(req, res) {
   const headers = (req && req.headers) || {};
   const origin = getHeader(headers, "origin");
@@ -179,83 +267,69 @@ module.exports = async function handler(req, res) {
   }
 
   const safeHistory = sanitizeHistory(parsedBody.history);
-  const model = (process.env.GROQ_MODEL || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
+  const messages = [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...safeHistory,
+    { role: "user", content: rawMessage }
+  ];
 
   const controller = typeof AbortController === "function" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS) : null;
+  const signal = controller ? controller.signal : undefined;
 
   try {
-    const upstreamRes = await fetch(GROQ_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          ...safeHistory,
-          { role: "user", content: rawMessage }
-        ],
-        temperature: 0.65,
-        max_tokens: 512
-      }),
-      signal: controller ? controller.signal : undefined
-    });
+    const queue = buildModelQueue();
+    const tried = new Set();
+    let discoveredOnce = false;
+    let lastError = { status: 502, detail: "" };
 
-    if (!upstreamRes.ok) {
-      let upstreamDetail = "";
-      try {
-        const errPayload = await upstreamRes.json();
-        const rawMsg = errPayload && errPayload.error && typeof errPayload.error.message === "string"
-          ? errPayload.error.message
-          : "";
-        upstreamDetail = rawMsg.replace(/gsk_[A-Za-z0-9_-]+/g, "[redacted]").slice(0, 140);
-      } catch {
-        upstreamDetail = "";
+    for (let i = 0; i < queue.length; i += 1) {
+      const model = queue[i];
+      tried.add(model);
+      const result = await callGroqCompletion(apiKey, model, messages, signal);
+
+      if (result.ok) {
+        if (!result.reply) {
+          return sendJson(res, 502, corsHeaders, {
+            error: "Máy chủ AI chưa trả về câu trả lời hợp lệ."
+          });
+        }
+        return sendJson(res, 200, corsHeaders, { reply: result.reply });
       }
-      console.error("[api/chat] Upstream error:", upstreamRes.status, upstreamDetail);
 
-      if (upstreamRes.status === 401 || upstreamRes.status === 403) {
+      console.error("[api/chat] Upstream error:", model, result.status, result.detail);
+      lastError = result;
+
+      if (result.status === 401 || result.status === 403) {
         return sendJson(res, 502, corsHeaders, {
           error: "API key Groq trên máy chủ không hợp lệ hoặc đã bị thu hồi. Hãy kiểm tra lại biến GROQ_API_KEY."
         });
       }
-      if (upstreamRes.status === 429) {
+      if (result.status === 429) {
         return sendJson(res, 429, corsHeaders, {
           error: "Trợ lý AI đang nhận nhiều yêu cầu cùng lúc. Bạn đợi vài giây rồi thử lại nhé."
         });
       }
-      return sendJson(res, 502, corsHeaders, {
-        error: upstreamDetail
-          ? `Máy chủ AI trả về lỗi HTTP ${upstreamRes.status}: ${upstreamDetail}`
-          : `Máy chủ AI tạm thời gặp sự cố (HTTP ${upstreamRes.status}). Bạn thử lại sau ít phút nhé.`
-      });
+
+      if (isModelUnavailable(result.status, result.detail)) {
+        if (i === queue.length - 1 && !discoveredOnce) {
+          discoveredOnce = true;
+          const discovered = await discoverChatModel(apiKey, tried, signal);
+          if (discovered) {
+            queue.push(discovered);
+          }
+        }
+        continue;
+      }
+
+      break;
     }
 
-    let data = null;
-    try {
-      data = await upstreamRes.json();
-    } catch {
-      data = null;
-    }
-
-    const reply = data
-      && Array.isArray(data.choices)
-      && data.choices[0]
-      && data.choices[0].message
-      && typeof data.choices[0].message.content === "string"
-      ? data.choices[0].message.content.trim()
-      : "";
-
-    if (!reply) {
-      return sendJson(res, 502, corsHeaders, {
-        error: "Máy chủ AI chưa trả về câu trả lời hợp lệ."
-      });
-    }
-
-    return sendJson(res, 200, corsHeaders, { reply });
+    return sendJson(res, 502, corsHeaders, {
+      error: lastError.detail
+        ? `Máy chủ AI trả về lỗi HTTP ${lastError.status}: ${lastError.detail}`
+        : `Máy chủ AI tạm thời gặp sự cố (HTTP ${lastError.status}). Bạn thử lại sau ít phút nhé.`
+    });
   } catch (error) {
     if (error && error.name === "AbortError") {
       return sendJson(res, 504, corsHeaders, {

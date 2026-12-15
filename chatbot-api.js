@@ -8,7 +8,8 @@
    * - Có thể điền `REMOTE_ENDPOINT` để ép buộc dùng một URL `/api/chat` cố định.
    * KHÔNG BAO GIỜ dán API key bí mật (gsk_...) vào tệp này.
    */
-  const REMOTE_ENDPOINT="";
+  const REMOTE_ENDPOINT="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
+";
   const FALLBACK_ENDPOINT="https://phuongoi-khoahockithuat.vercel.app/api/chat";
   const REQUEST_TIMEOUT_MS=12000;
 

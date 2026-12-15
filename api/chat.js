@@ -1,104 +1,3 @@
-Conversation Log
-where
-
-Bạn đang mở nhầm mục Environments (khác với Environment Variables).
-
-Bạn làm 1 trong 2 cách nhanh nhất:
-
-Cách 1 (1 click — nhanh nhất): Bấm thẳng link trang cấu hình của dự án bạn: https://vercel.com/sunmedias-projects/phuongoi-khoahockithuat/settings/environment-variables
-Cách 2 (trên màn hình hiện tại):
-Bấm dấu × tắt ô quảng cáo "Amazon Ergo 1.0" ở góc dưới bên trái.
-Cuộn cột menu bên trái xuống dưới (hoặc gõ Environment Variables vào ô Find trên cùng bên trái) → bấm chọn Environment Variables.
-
-Khi vào đúng trang Environment Variables rồi thì:
-
-Ô Key: gõ GROQ_API_KEY
-Ô Value: dán key gsk_... mới tạo
-Tích chọn Production, Preview, Development → bấm Save
-Quay ra bấm < cạnh chữ Settings → vào Deployments → bấm ⋯ ở bản mới nhất → Redeploy là xong!
-ko có
-
-Trong giao diện Vercel mới, mục Environment Variables được chuyển ra menu chính của dự án (bên ngoài Settings) nên bạn cuộn trong Settings sẽ không thấy.
-
-Bạn mở nhanh bằng 1 trong 2 cách sau:
-
-Cách nhanh nhất (2 giây):
-Bấm vào ô Find ở góc trên bên trái (ngay dưới dòng Sunmedia's pro...), gõ Environment Variables rồi bấm vào kết quả hiện ra.
-Hoặc quay ra menu chính của dự án:
-Cuộn cột menu bên trái lên trên cùng → bấm dấu < ngay cạnh chữ Settings.
-Ở menu ngoài đó bạn sẽ thấy mục Environment Variables (cùng cấp với Overview, Deployments, Domains).
-
-Nếu vẫn không thấy, chụp giúp mình ảnh sau khi bấm < cạnh chữ Settings để mình khoanh đúng dòng cho bạn nhé.
-
- nhập sao
-
-Bạn điền chuẩn 100% rồi đó! Giờ làm nốt 3 bước cực nhanh:
-
-Bấm nút Save (nút màu đen ở góc dưới bên phải). (Để Production như hiện tại là chạy được ngay trên phuongoi-khoahockithuat.vercel.app.)
-Ở cột menu bên trái → bấm Deployments (ngay dưới Overview) → ở dòng trên cùng bấm ⋯ → chọn Redeploy → bấm Redeploy.
-Đợi ~15 giây hiện Ready, rồi vào lại https://phuongoi-khoahockithuat.vercel.app (nhấn Ctrl + F5) và nhắn thử trong khung chat!
-
-(Lưu ý nhỏ: nhớ đẩy bản chatbot-api.js đã sửa sạch và 2 thư mục api/, lib/ từ máy lên GitHub nếu lúc trước bạn lỡ xóa hoặc sửa nhầm trên GitHub. Nếu sau khi Redeploy vẫn có lỗi gì, chụp màn hình khung chat gửi mình nhé!)
-
-vẫn bị
-
-Tin mừng là chatbot-api.js và /api/chat trên Vercel đã chạy thông suốt rồi — nó chỉ chưa nhận bản deploy mới có GROQ_API_KEY thôi!
-
-Thường chỉ vướng 1 trong 2 chỗ này trên Vercel (kiểm tra mất 10 giây):
-
-Kiểm tra đã lưu chưa: Vào lại Environment Variables trên Vercel xem trong danh sách đã hiện dòng GROQ_API_KEY có nhãn Production chưa.
-Redeploy đúng bản Current (Production):
-Vào mục Deployments (cột bên trái).
-Tìm dòng có chữ Current (hoặc dòng Production mới nhất trên cùng) → bấm dấu ⋯ bên phải → chọn Redeploy.
-Nếu có ô "Use existing Build Cache" thì bỏ tích, rồi bấm Redeploy.
-Đợi tới khi hiện chấm xanh Ready (cột thời gian báo vừa xong vài giây trước) rồi mới quay lại phuongoi-khoahockithuat.vercel.app nhấn F5 và nhắn thử.
-
-Nếu làm xong vẫn báo câu đó, bạn chụp giúp mình màn hình tab Deployments trên Vercel để mình nhìn phát ra lỗi ngay nhé!
-
-Trang Environment Variables bạn lưu đủ và chuẩn 100% rồi (đã có đủ Production, Preview, Development) — không cần chỉnh gì thêm ở đây nữa!
-
-Giờ bạn chỉ cần làm đúng bước Redeploy để web nạp biến mới vào:
-
-Bấm vào mục Deployments ở góc trên bên trái (ngay dưới chữ Overview).
-Ở dòng đầu tiên (có chữ Current / Production), bấm nút ⋯ ở mép phải → chọn Redeploy.
-Bỏ tích "Use existing Build Cache" (nếu có) → bấm nút Redeploy màu đen.
-Đợi tầm 15 giây đến khi bản mới trên cùng hiện chấm xanh Ready (cột thời gian báo vừa xong), rồi mở lại https://phuongoi-khoahockithuat.vercel.app và nhắn thử trong khung chat.
-
-Nếu sau khi bản mới lên Ready mà vẫn lỗi, chụp giúp mình ảnh màn hình trang Deployments nhé!
-
-Bạn đang bấm nhầm dấu ⋯ ở góc trên của tiêu đề trang (nên nó hiện Create Deployment / Git Settings và che mất nút đúng ở ngay bên dưới).
-
-Bạn làm theo đúng 3 bước này:
-
-Bấm ra vùng trống bất kỳ (hoặc nhấn Esc) để đóng cái menu đó lại.
-Nhìn dòng đầu tiên (dòng có nhãn màu xanh dương ↑ Production — Remove sensitive API key from chatbot-api.js) → bấm dấu ⋯ nằm ở cuối cùng bên phải của đúng dòng đó (thẳng cột với các dấu ⋯ ở những dòng phía dưới).
-Chọn Redeploy → bỏ tích "Use existing Build Cache" (nếu có) → bấm Redeploy → đợi khoảng 15 giây hiện Ready, rồi mở https://phuongoi-khoahockithuat.vercel.app nhắn thử nhé!
-bạn xem đang lỗi j á tui add vô git hub
-
-Tin tốt là Vercel đã nhận được GROQ_API_KEY rồi (nên mới hết câu báo thiếu biến môi trường và chuyển sang gọi Groq).
-
-Sở dĩ bạn chỉ thấy câu chung chung "Máy chủ AI tạm thời gặp sự cố" là vì bản lib/groq-chat.js cũ đang gom mọi lỗi (như key bị dính ký tự trắng/xuống dòng, lỗi HTTP 400/503 từ Groq, hoặc lỗi mạng) thành một câu thông báo duy nhất nên chưa thấy nguyên nhân thật.
-
-Mình vừa cập nhật lại lib/groq-chat.js (đã kiểm tra node --check và ALL_CONTRACT_TESTS_PASS) với 2 nâng cấp:
-
-Tự động xóa mọi dấu cách/xuống dòng thừa bên trong GROQ_API_KEY (nếu lỗi do dán key bị dính ký tự trắng thì sẽ tự chạy được luôn).
-Hiện rõ mã lỗi chi tiết từ Groq (đã tự động che key, không lộ bí mật) cả trong khung chat lẫn mục Logs trên Vercel.
-
-Bạn làm đúng 2 bước:
-
-Up đè file lib/groq-chat.js vào đúng đường dẫn lib/groq-chat.js trên GitHub.
-Đợi Vercel tự deploy (~15 giây hiện Ready) rồi mở https://phuongoi-khoahockithuat.vercel.app nhắn thử lại.
-
-Nếu chạy được luôn thì xong; còn nếu vẫn báo lỗi thì chụp dòng thông báo mới hiện trong khung chat gửi mình, nhìn mã lỗi là sửa dứt điểm ngay!
-
-Mình thấy ngay nguyên nhân lỗi HTTP 500 rồi: nhìn tab GitHub ở ảnh bạn chụp (web-khoahockithuat/lib/go...), file trong thư mục lib/ bị lệch tên (hoặc thiếu đoạn code) nên api/chat.js không nạp được ../lib/groq-chat.js, khiến Vercel crash và trả về HTTP 500.
-
-Để không bao giờ bị lỗi sai/thiếu file giữa api/ và lib/ nữa, mình vừa gộp toàn bộ xử lý Groq vào duy nhất 1 file api/chat.js (chạy hoàn toàn độc lập trên Vercel, đã kiểm tra node --check và ALL_CONTRACT_TESTS_PASS).
-
-Bạn làm đúng 2 bước là xong:
-
-Up đè duy nhất file api/chat.js vào đúng đường dẫn api/chat.js trên GitHub (không cần đụng tới thư mục lib/ nữa).
-Đợi Vercel tự deploy khoảng 15 giây hiện Ready, rồi tải lại https://phuongoi-khoahockithuat.vercel.app và nhắn thử trong khung chat nhé!
 "use strict";
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -122,3 +21,255 @@ function getHeader(headers, name) {
       const value = headers[key];
       return typeof value === "string" ? value.trim() : "";
     }
+  }
+  return "";
+}
+
+function buildCorsHeaders(origin) {
+  const baseHeaders = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Cache-Control": "no-store",
+    "Content-Type": "application/json; charset=utf-8"
+  };
+
+  const allowedRaw = (process.env.ALLOWED_ORIGINS || "").trim();
+  if (!allowedRaw) {
+    return { ...baseHeaders, "Access-Control-Allow-Origin": "*" };
+  }
+
+  const allowedOrigins = allowedRaw
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  if (allowedOrigins.includes("*")) {
+    return { ...baseHeaders, "Access-Control-Allow-Origin": "*" };
+  }
+
+  if (!origin || !allowedOrigins.includes(origin)) {
+    return null;
+  }
+
+  return {
+    ...baseHeaders,
+    "Access-Control-Allow-Origin": origin,
+    Vary: "Origin"
+  };
+}
+
+function sanitizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+  const cleaned = [];
+  for (const item of history) {
+    if (!item || typeof item !== "object") continue;
+    if (item.role !== "user" && item.role !== "assistant") continue;
+    if (typeof item.content !== "string") continue;
+    const text = item.content.trim();
+    if (!text) continue;
+    cleaned.push({
+      role: item.role,
+      content: text.slice(0, MAX_MESSAGE_LENGTH)
+    });
+  }
+  return cleaned.slice(-MAX_HISTORY_ITEMS);
+}
+
+function readRawBody(req) {
+  return new Promise((resolve, reject) => {
+    if (!req || typeof req.on !== "function") {
+      resolve("");
+      return;
+    }
+    const chunks = [];
+    req.on("data", (chunk) => {
+      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
+    });
+    req.on("end", () => {
+      resolve(chunks.length ? Buffer.concat(chunks).toString("utf8") : "");
+    });
+    req.on("error", reject);
+  });
+}
+
+function parseJsonBody(body) {
+  if (body === null || body === undefined) return {};
+  if (Buffer.isBuffer(body)) {
+    const raw = body.toString("utf8").trim();
+    return raw ? JSON.parse(raw) : {};
+  }
+  if (typeof body === "string") {
+    const raw = body.trim();
+    return raw ? JSON.parse(raw) : {};
+  }
+  if (typeof body === "object") {
+    return body;
+  }
+  throw new Error("Unsupported body type");
+}
+
+function sendJson(res, status, headers, payload) {
+  if (headers) {
+    for (const [key, value] of Object.entries(headers)) {
+      res.setHeader(key, value);
+    }
+  }
+  res.status(status).send(payload === null ? "" : JSON.stringify(payload));
+}
+
+module.exports = async function handler(req, res) {
+  const headers = (req && req.headers) || {};
+  const origin = getHeader(headers, "origin");
+  const corsHeaders = buildCorsHeaders(origin);
+
+  if (!corsHeaders) {
+    return sendJson(
+      res,
+      403,
+      {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+      },
+      { error: "Tên miền này chưa được phép gọi trợ lý AI." }
+    );
+  }
+
+  const method = String((req && req.method) || "").toUpperCase();
+  if (method === "OPTIONS") {
+    return sendJson(res, 204, corsHeaders, null);
+  }
+
+  if (method !== "POST") {
+    return sendJson(res, 405, corsHeaders, {
+      error: "Chỉ hỗ trợ phương thức POST."
+    });
+  }
+
+  const apiKey = (process.env.GROQ_API_KEY || "").replace(/\s+/g, "");
+  if (!apiKey) {
+    return sendJson(res, 500, corsHeaders, {
+      error: "Máy chủ chưa cấu hình biến môi trường GROQ_API_KEY."
+    });
+  }
+
+  let parsedBody;
+  try {
+    const rawBody = req && req.body !== undefined ? req.body : await readRawBody(req);
+    parsedBody = parseJsonBody(rawBody);
+  } catch {
+    return sendJson(res, 400, corsHeaders, {
+      error: "Dữ liệu gửi lên không đúng định dạng JSON."
+    });
+  }
+
+  const rawMessage = parsedBody && typeof parsedBody.message === "string"
+    ? parsedBody.message.trim()
+    : "";
+
+  if (!rawMessage) {
+    return sendJson(res, 400, corsHeaders, {
+      error: "Tin nhắn không được để trống."
+    });
+  }
+
+  if (rawMessage.length > MAX_MESSAGE_LENGTH) {
+    return sendJson(res, 400, corsHeaders, {
+      error: `Tin nhắn quá dài (tối đa ${MAX_MESSAGE_LENGTH} ký tự).`
+    });
+  }
+
+  const safeHistory = sanitizeHistory(parsedBody.history);
+  const model = (process.env.GROQ_MODEL || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
+
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS) : null;
+
+  try {
+    const upstreamRes = await fetch(GROQ_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          ...safeHistory,
+          { role: "user", content: rawMessage }
+        ],
+        temperature: 0.65,
+        max_tokens: 512
+      }),
+      signal: controller ? controller.signal : undefined
+    });
+
+    if (!upstreamRes.ok) {
+      let upstreamDetail = "";
+      try {
+        const errPayload = await upstreamRes.json();
+        const rawMsg = errPayload && errPayload.error && typeof errPayload.error.message === "string"
+          ? errPayload.error.message
+          : "";
+        upstreamDetail = rawMsg.replace(/gsk_[A-Za-z0-9_-]+/g, "[redacted]").slice(0, 140);
+      } catch {
+        upstreamDetail = "";
+      }
+      console.error("[api/chat] Upstream error:", upstreamRes.status, upstreamDetail);
+
+      if (upstreamRes.status === 401 || upstreamRes.status === 403) {
+        return sendJson(res, 502, corsHeaders, {
+          error: "API key Groq trên máy chủ không hợp lệ hoặc đã bị thu hồi. Hãy kiểm tra lại biến GROQ_API_KEY."
+        });
+      }
+      if (upstreamRes.status === 429) {
+        return sendJson(res, 429, corsHeaders, {
+          error: "Trợ lý AI đang nhận nhiều yêu cầu cùng lúc. Bạn đợi vài giây rồi thử lại nhé."
+        });
+      }
+      return sendJson(res, 502, corsHeaders, {
+        error: upstreamDetail
+          ? `Máy chủ AI trả về lỗi HTTP ${upstreamRes.status}: ${upstreamDetail}`
+          : `Máy chủ AI tạm thời gặp sự cố (HTTP ${upstreamRes.status}). Bạn thử lại sau ít phút nhé.`
+      });
+    }
+
+    let data = null;
+    try {
+      data = await upstreamRes.json();
+    } catch {
+      data = null;
+    }
+
+    const reply = data
+      && Array.isArray(data.choices)
+      && data.choices[0]
+      && data.choices[0].message
+      && typeof data.choices[0].message.content === "string"
+      ? data.choices[0].message.content.trim()
+      : "";
+
+    if (!reply) {
+      return sendJson(res, 502, corsHeaders, {
+        error: "Máy chủ AI chưa trả về câu trả lời hợp lệ."
+      });
+    }
+
+    return sendJson(res, 200, corsHeaders, { reply });
+  } catch (error) {
+    if (error && error.name === "AbortError") {
+      return sendJson(res, 504, corsHeaders, {
+        error: "Máy chủ Groq phản hồi quá chậm. Bạn thử gửi lại nhé."
+      });
+    }
+    const safeMsg = error && typeof error.message === "string"
+      ? error.message.replace(/gsk_[A-Za-z0-9_-]+/g, "[redacted]").slice(0, 120)
+      : "Unknown error";
+    console.error("[api/chat] Fetch exception:", safeMsg);
+    return sendJson(res, 502, corsHeaders, {
+      error: `Máy chủ AI tạm thời gặp sự cố (${safeMsg}). Bạn thử lại sau ít phút nhé.`
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+};

@@ -9,7 +9,8 @@
    *   ví dụ "https://ten-web-cua-ban.vercel.app/api/chat"
    * KHÔNG BAO GIỜ dán API key bí mật (gsk_...) vào tệp này.
    */
-  const REMOTE_ENDPOINT="";
+  const REMOTE_ENDPOINT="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
+";
   const REQUEST_TIMEOUT_MS=12000;
 
   function resolveEndpoint(){

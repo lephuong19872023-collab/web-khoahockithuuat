@@ -62,14 +62,14 @@ body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{opacity:1}
 .reveal{opacity:0}
 @keyframes reveal-up{from{opacity:0;transform:translateY(42px)}}
 .reveal.visible{opacity:1;animation:reveal-up 1s var(--ease) backwards}
-.section-eyebrow,.tag,.poison-kicker,.game-kicker,.love-kicker,.project-card-kicker,.home-project-kicker,.ai-chat-kicker,.poison-season-index{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font:600 11.5px/1.35 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
-.section-eyebrow::before,.tag::before,.poison-kicker::before,.game-kicker::before,.love-kicker::before{content:"❖";font-size:11px;opacity:.85}
+.section-eyebrow,.tag,.poison-kicker,.game-kicker,.love-kicker,.counseling-kicker,.project-card-kicker,.home-project-kicker,.ai-chat-kicker,.poison-season-index{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font:600 11.5px/1.35 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
+.section-eyebrow::before,.tag::before,.poison-kicker::before,.game-kicker::before,.love-kicker::before,.counseling-kicker::before{content:"❖";font-size:11px;opacity:.85}
 .text-link{display:inline-flex;align-items:center;gap:12px;padding:14px 22px 14px 24px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font:600 12px/1 var(--f-body);letter-spacing:.11em;text-transform:uppercase;text-decoration:none;background:rgba(223,192,130,.05);transition:background .35s,color .35s,border-color .35s}
 .text-link span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--plum),var(--ruby));color:var(--gold);font-size:13px;transition:transform .4s var(--ease)}
 .text-link:hover{background:var(--gold);border-color:var(--gold);color:var(--paper-ink)}
 .text-link:hover span{transform:rotate(45deg);background:var(--paper-ink);color:var(--gold)}
 h1,h2,h3{font-family:var(--f-display);margin:0}
-.home-topic h2,.home-overview h2,.home-support h2,.solutions h2,.method h2,.findings h2,.support h2,.research-document h2,.poison-heading h2,.game-video-heading h2,.poison-video-heading h2,.game-board h2,.love-heading h2{font-weight:700;font-size:clamp(38px,5.2vw,84px);line-height:1.06;letter-spacing:-.02em}
+.home-topic h2,.home-overview h2,.home-support h2,.solutions h2,.method h2,.findings h2,.support h2,.research-document h2,.poison-heading h2,.game-video-heading h2,.poison-video-heading h2,.game-board h2,.love-heading h2,.counseling-heading h2{font-weight:700;font-size:clamp(38px,5.2vw,84px);line-height:1.06;letter-spacing:-.02em}
 .ln-mask{padding:.22em 0 .12em;margin:-.22em 0 -.12em}
 .hl-mask{padding:.22em .06em .12em;margin:-.22em -.06em -.12em}
 .js-hide .hero-tag,.js-hide .hero-kicker,.js-hide .hero-title,.js-hide .hero-ornament,.js-hide .hero-scroll,.js-hide .hero-marquee,.js-hide .hero-canvas{visibility:hidden}
@@ -313,11 +313,12 @@ p{margin:0}
 .project-card-action--upcoming{background:rgba(223,192,130,.08);color:var(--gold);box-shadow:none}
 
 /* ---------- màn hình dự án con (diện mạo như một trang mới cổ phong) ---------- */
-.poison-screen,.game-screen,.love-screen{position:relative;min-height:100vh;padding:calc(var(--nav-h) + 18px) var(--gutter) 96px;color:var(--text)}
+.poison-screen,.game-screen,.love-screen,.counseling-screen{position:relative;min-height:100vh;padding:calc(var(--nav-h) + 18px) var(--gutter) 96px;color:var(--text)}
 .poison-screen{background:radial-gradient(60% 50% at 85% 0%,rgba(95,28,125,.45),transparent 65%),radial-gradient(50% 50% at 0% 100%,rgba(158,31,65,.34),transparent 65%),linear-gradient(160deg,#16061e,#2b0b34,#19061b)}
 .game-screen{background:radial-gradient(60% 50% at 50% 0%,rgba(158,31,65,.36),transparent 65%),radial-gradient(50% 50% at 95% 100%,rgba(74,21,105,.44),transparent 65%),linear-gradient(165deg,#18071f 0%,#300c36 55%,#140519 100%)}
 .love-screen{background:radial-gradient(60% 50% at 15% 0%,rgba(158,31,65,.32),transparent 65%),radial-gradient(50% 50% at 100% 80%,rgba(74,21,105,.42),transparent 65%),linear-gradient(165deg,#17061e,#2c0c34 55%,#18061c)}
-.poison-wrap,.game-wrap,.love-wrap{max-width:1240px;margin:auto}
+.counseling-screen{overflow:hidden;background:radial-gradient(58% 48% at 16% 6%,rgba(158,31,65,.38),transparent 65%),radial-gradient(55% 48% at 90% 35%,rgba(84,22,110,.46),transparent 68%),radial-gradient(60% 45% at 50% 100%,rgba(223,192,130,.09),transparent 70%),linear-gradient(165deg,#15051c 0%,#2d0b36 52%,#19061d 100%)}
+.poison-wrap,.game-wrap,.love-wrap,.counseling-wrap{position:relative;z-index:2;max-width:1240px;margin:auto}
 
 /* Bảng tiêu đề trang riêng cho từng dự án */
 .project-page-banner{position:relative;margin-bottom:clamp(24px,3.2vw,38px);padding:clamp(20px,2.8vw,34px) clamp(20px,3vw,38px);border:1px solid var(--line-2);border-radius:26px;background:linear-gradient(145deg,rgba(60,18,82,.56),rgba(130,22,56,.28) 65%,rgba(19,6,26,.78));backdrop-filter:blur(12px);box-shadow:0 28px 64px -30px rgba(10,3,15,.88),inset 0 1px 0 rgba(223,192,130,.24);overflow:hidden}
@@ -327,19 +328,20 @@ p{margin:0}
 .project-page-banner--truth .project-banner-meta{margin-top:12px;padding-top:10px}
 .project-page-banner--poison{background:linear-gradient(145deg,rgba(70,15,64,.62),rgba(158,31,65,.3) 65%,rgba(19,6,26,.82))}
 .project-page-banner--love{background:linear-gradient(145deg,rgba(88,18,64,.55),rgba(162,40,66,.26) 65%,rgba(24,8,30,.82))}
+.project-page-banner--counseling{background:linear-gradient(145deg,rgba(78,16,74,.62),rgba(158,31,65,.34) 64%,rgba(20,6,26,.86))}
 .project-banner-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .project-banner-seal{padding:8px 16px;border:1px solid rgba(223,192,130,.48);border-radius:999px;background:rgba(19,6,26,.55);color:var(--gold);font:600 11px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
 .project-banner-meta{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(223,192,130,.18);color:var(--muted);font:500 12.5px/1.3 var(--f-body)}
 .project-banner-meta b{color:var(--gold);font:700 16px/1 var(--f-display);margin-right:4px}
 .project-banner-meta em{font-style:normal;color:var(--ruby-2);font-size:10px}
-.project-page-banner .poison-heading,.project-page-banner .love-heading{position:relative;z-index:2;margin:22px 0 4px}
-.project-page-banner .poison-heading h2,.project-page-banner .love-heading h2{margin:12px 0 12px;font-size:clamp(34px,4.8vw,72px)}
+.project-page-banner .poison-heading,.project-page-banner .love-heading,.project-page-banner .counseling-heading{position:relative;z-index:2;margin:22px 0 4px}
+.project-page-banner .poison-heading h2,.project-page-banner .love-heading h2,.project-page-banner .counseling-heading h2{margin:12px 0 12px;font-size:clamp(30px,4.2vw,60px)}
 
 .game-back,.video-intro-exit,.poison-season-back{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(22,7,27,.68);backdrop-filter:blur(8px);color:var(--gold);font:600 11.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s,transform .35s var(--ease)}
 .game-back:hover,.video-intro-exit:hover,.poison-season-back:hover{background:var(--gold);color:var(--paper-ink);transform:translateX(-4px)}
-.poison-heading,.love-heading,.game-video-heading,.poison-video-heading{max-width:860px;margin:clamp(22px,3.5vw,40px) 0 clamp(22px,3vw,36px)}
-.poison-heading h2,.love-heading h2,.game-video-heading h2,.poison-video-heading h2,.game-board h2{margin:14px 0 12px}
-.poison-heading p,.love-heading p,.game-video-heading p,.poison-video-heading p,.game-note{color:var(--muted);font-size:16px;line-height:1.78}
+.poison-heading,.love-heading,.counseling-heading,.game-video-heading,.poison-video-heading{max-width:920px;margin:clamp(22px,3.5vw,40px) 0 clamp(22px,3vw,36px)}
+.poison-heading h2,.love-heading h2,.counseling-heading h2,.game-video-heading h2,.poison-video-heading h2,.game-board h2{margin:14px 0 12px}
+.poison-heading p,.love-heading p,.counseling-heading p,.game-video-heading p,.poison-video-heading p,.game-note{color:var(--muted);font-size:16px;line-height:1.78}
 .game-video-heading,.poison-video-heading{margin:0 auto;text-align:center}
 .game-video-heading h2,.poison-video-heading h2{margin:4px 0 4px;font-size:clamp(24px,2.8vw,38px)}
 .game-video-heading p,.poison-video-heading p{font-size:14.5px;line-height:1.5}
@@ -575,6 +577,102 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .love-dialog-close{background:#fff;color:var(--paper-ink);border-color:rgba(36,13,25,.2)}
 
 /* ==========================================================================
+   DỰ ÁN 04 · TỔ CHỨC CÁC BUỔI TRÒ CHUYỆN & TƯ VẤN TÌNH YÊU CHO HỌC SINH
+   ========================================================================== */
+.counseling-embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.counseling-ember{position:absolute;left:var(--x,50%);bottom:-32px;width:var(--sz,9px);height:var(--sz,9px);border-radius:50% 0 50% 50%;background:radial-gradient(circle at 35% 35%,#ffe8b5,rgba(223,192,130,.75) 55%,rgba(191,46,82,.55));opacity:0;box-shadow:0 0 12px rgba(223,192,130,.45);animation:counseling-float var(--dur,14s) linear var(--del,0s) infinite}
+@keyframes counseling-float{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.75);opacity:0}
+  15%{opacity:.68}
+  75%{opacity:.45}
+  100%{transform:translate3d(var(--drift,44px),-105vh,0) rotate(240deg) scale(1.1);opacity:0}
+}
+
+.counseling-audio-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:20px;padding:12px 18px;border:1px solid rgba(223,192,130,.32);border-radius:18px;background:linear-gradient(125deg,rgba(20,6,26,.82),rgba(80,17,64,.48));box-shadow:inset 0 1px 0 rgba(223,192,130,.18)}
+.counseling-audio-info{display:flex;align-items:center;gap:14px;min-width:0}
+.counseling-eq{display:inline-flex;align-items:flex-end;gap:3px;height:22px;padding:4px 6px;border-radius:8px;background:rgba(223,192,130,.1);border:1px solid rgba(223,192,130,.28)}
+.counseling-eq span{display:block;width:3px;height:5px;border-radius:999px;background:var(--gold);transform-origin:bottom center;transition:height .25s}
+.counseling-eq.is-playing span{animation:counseling-eq-wave 1.05s ease-in-out infinite alternate}
+.counseling-eq.is-playing span:nth-child(2){animation-delay:.18s}
+.counseling-eq.is-playing span:nth-child(3){animation-delay:.36s}
+.counseling-eq.is-playing span:nth-child(4){animation-delay:.12s}
+.counseling-eq.is-playing span:nth-child(5){animation-delay:.28s}
+@keyframes counseling-eq-wave{0%{height:4px;opacity:.55}100%{height:15px;opacity:1}}
+.counseling-audio-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.counseling-audio-text strong{color:#fff8ee;font:600 13.5px/1.3 var(--f-body)}
+.counseling-audio-text span{color:var(--gold);font:500 12px/1.35 var(--f-body)}
+.counseling-audio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.counseling-audio-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:1px solid rgba(223,192,130,.5);border-radius:999px;background:linear-gradient(125deg,var(--plum),var(--ruby));color:#fff;font:600 11.5px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;transition:transform .3s var(--ease),filter .3s,background .3s}
+.counseling-audio-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.counseling-audio-btn--ghost{background:rgba(22,7,27,.68);color:var(--gold)}
+.counseling-audio-btn--ghost:hover{background:rgba(223,192,130,.18);color:#fff}
+
+/* Khung tiêu điểm trình chiếu ảnh tương tác */
+.counseling-stage{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,36px);align-items:center;margin-bottom:clamp(28px,4vw,44px);padding:clamp(18px,2.5vw,30px);border:1px solid var(--line-2);border-radius:28px;background:linear-gradient(150deg,rgba(54,15,74,.55),rgba(130,22,56,.26) 60%,rgba(19,6,26,.85));box-shadow:0 36px 76px -30px rgba(10,3,15,.92),inset 0 1px 0 rgba(223,192,130,.22);overflow:hidden}
+.counseling-stage>*,.counseling-gallery>*,.counseling-pillars>*,.counseling-audio-info{min-width:0}
+.counseling-stage::before{content:"";position:absolute;inset:9px;border:1px solid rgba(223,192,130,.16);border-radius:20px;pointer-events:none}
+.counseling-stage-frame{position:relative;width:100%;min-width:0;border-radius:20px;overflow:hidden;border:1px solid rgba(223,192,130,.46);background:radial-gradient(circle at 50% 45%,#361144,#15051d 85%);box-shadow:0 24px 54px -22px rgba(0,0,0,.9)}
+.counseling-stage-viewport{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+.counseling-stage-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:contrast(1.03) saturate(1.05);transition:transform 6s ease-out,opacity .45s ease;will-change:transform,opacity}
+.counseling-stage-frame:hover .counseling-stage-img{transform:scale(1.035)}
+.counseling-stage-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,232,180,.2),transparent 60%),linear-gradient(180deg,transparent 65%,rgba(16,5,22,.65) 100%);opacity:.85}
+.counseling-stage-badge{position:absolute;top:14px;left:14px;z-index:3;padding:7px 14px;border:1px solid rgba(223,192,130,.6);border-radius:999px;background:rgba(19,6,26,.78);backdrop-filter:blur(8px);color:var(--gold);font:600 11px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.counseling-stage-zoom{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid rgba(223,192,130,.65);border-radius:999px;background:rgba(19,6,26,.82);backdrop-filter:blur(8px);color:var(--gold);font:600 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s,transform .3s var(--ease)}
+.counseling-stage-zoom:hover{background:var(--gold);color:var(--paper-ink);transform:scale(1.04)}
+
+.counseling-stage-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.counseling-stage-copy h3{font-size:clamp(26px,2.8vw,40px);font-weight:700;line-height:1.12;color:#fff8ee}
+.counseling-stage-copy p{color:var(--muted);font-size:15.5px;line-height:1.8}
+.counseling-stage-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
+.counseling-stage-nav{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(22,7,27,.72);color:var(--gold);font:600 11.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s,transform .3s var(--ease)}
+.counseling-stage-nav:hover{background:var(--gold);border-color:var(--gold);color:var(--paper-ink);transform:translateY(-2px)}
+.counseling-stage-nav.is-active{background:linear-gradient(125deg,var(--plum),var(--ruby));color:#fff;border-color:rgba(223,192,130,.68)}
+.counseling-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.counseling-thumb{position:relative;width:54px;height:44px;padding:0;border:1.5px solid rgba(223,192,130,.32);border-radius:10px;overflow:hidden;background:#140519;opacity:.62;transition:transform .3s var(--ease),border-color .3s,opacity .3s}
+.counseling-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.counseling-thumb:hover,.counseling-thumb.is-active{opacity:1;border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.6)}
+
+/* Bộ sưu tập 6 khoảnh khắc với hiệu ứng thẻ 3D + lấp lánh chỉ vàng */
+.counseling-section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}
+.counseling-section-head h3{font-size:clamp(24px,2.5vw,34px);font-weight:700;color:#fff8ee}
+.counseling-section-head p{color:var(--muted);font-size:14.5px}
+.counseling-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,26px);perspective:1500px;margin-bottom:clamp(34px,4.5vw,56px)}
+.counseling-photo-card{position:relative;display:flex;flex-direction:column;padding:12px;border:1px solid var(--line-2);border-radius:24px;background:linear-gradient(155deg,rgba(62,18,86,.5),rgba(130,22,56,.24) 65%,rgba(20,6,26,.82));text-align:left;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 28px 56px -26px rgba(10,3,15,.9),inset 0 1px 0 rgba(223,192,130,.2);transition:border-color .38s,box-shadow .45s var(--ease)}
+.counseling-photo-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(223,192,130,.2);border-radius:18px;pointer-events:none;z-index:1}
+.counseling-photo-card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(380px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(223,192,130,.24),transparent 58%);opacity:0;transition:opacity .35s}
+.counseling-photo-card.is-spotlit:hover::after,.counseling-photo-card.is-current::after{opacity:1}
+.counseling-photo-card.is-current,.counseling-photo-card:hover{border-color:rgba(223,192,130,.82);box-shadow:0 36px 70px -22px rgba(158,31,65,.48),0 0 0 1px rgba(223,192,130,.24)}
+.counseling-photo-media{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(223,192,130,.32);background:#1b0625}
+.counseling-photo-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 25%);transition:transform 1.15s var(--ease),filter .6s}
+.counseling-photo-card:hover .counseling-photo-media img{transform:scale(1.07);filter:contrast(1.04) saturate(1.06)}
+.counseling-photo-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,241,200,.24) 48%,transparent 75%);transform:translateX(-125%);transition:transform .9s var(--ease)}
+.counseling-photo-card:hover .counseling-photo-sheen{transform:translateX(125%)}
+.counseling-photo-num{position:absolute;top:10px;left:10px;z-index:2;padding:6px 11px;border:1px solid rgba(223,192,130,.72);border-radius:999px;background:rgba(19,6,26,.8);backdrop-filter:blur(8px);color:var(--gold);font:700 11px/1 var(--f-body);letter-spacing:.1em}
+.counseling-photo-action{position:absolute;right:10px;bottom:10px;z-index:2;padding:6px 12px;border:1px solid rgba(223,192,130,.48);border-radius:999px;background:rgba(19,6,26,.78);color:#fff8ee;font:600 10.5px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.88;transition:background .3s,color .3s,opacity .3s}
+.counseling-photo-card:hover .counseling-photo-action{background:var(--gold);color:var(--paper-ink);opacity:1}
+.counseling-photo-meta{position:relative;z-index:2;padding:14px 6px 4px}
+.counseling-photo-meta strong{display:block;margin-bottom:5px;color:#fff8ee;font:700 18px/1.25 var(--f-display)}
+.counseling-photo-meta span{display:block;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+/* Ba giá trị cốt lõi của buổi trò chuyện tư vấn */
+.counseling-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.counseling-pillar{position:relative;padding:24px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(56,16,74,.42),rgba(158,31,65,.14));box-shadow:0 22px 48px -28px rgba(10,3,15,.85);transition:transform .4s var(--ease),border-color .35s}
+.counseling-pillar:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.counseling-pillar span{display:inline-block;margin-bottom:10px;color:var(--gold);font:700 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
+.counseling-pillar h4{margin:0 0 8px;font:700 22px/1.2 var(--f-display);color:#fff8ee}
+.counseling-pillar p{color:var(--muted);font-size:14.5px;line-height:1.72}
+
+/* Hộp thoại xem ảnh phóng to sắc nét */
+.counseling-lightbox{position:fixed;z-index:115;inset:0;display:grid;place-items:center;padding:20px}
+.counseling-lightbox-card{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);width:min(1060px,100%);max-height:90vh;border:1px solid var(--line-2);border-radius:28px;background:linear-gradient(155deg,#250a2e,#14051a);box-shadow:0 50px 100px -20px rgba(0,0,0,.9);overflow:hidden;animation:pop .45s var(--ease)}
+.counseling-lightbox-media{position:relative;display:grid;place-items:center;min-height:360px;max-height:86vh;padding:18px;background:radial-gradient(circle at 50% 45%,#320d41,#120419 85%)}
+.counseling-lightbox-media img{display:block;max-width:100%;max-height:calc(86vh - 36px);width:auto;height:auto;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.75);object-fit:contain}
+.counseling-lightbox-copy{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(22px,3.5vw,42px);overflow:auto}
+.counseling-lightbox-copy h3{font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.12;color:#fff8ee}
+.counseling-lightbox-copy p{color:var(--muted);font-size:15.5px;line-height:1.8}
+.counseling-lightbox-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+
+/* ==========================================================================
    HỖ TRỢ (trang riêng)
    ========================================================================== */
 .support{position:relative;padding:calc(var(--nav-h) + 74px) var(--gutter) clamp(74px,8vw,130px);background:radial-gradient(60% 55% at 90% 0%,rgba(158,31,65,.3),transparent 65%),linear-gradient(160deg,var(--ink),var(--ink-2))}
@@ -652,8 +750,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .milestone{grid-template-columns:1fr}
   .milestone>span{grid-row:auto}
   .site-footer-inner{grid-template-columns:1fr}
-  .poison-dialog-card,.home-project-dialog-card{grid-template-columns:1fr;overflow:auto}
+  .poison-dialog-card,.home-project-dialog-card,.counseling-lightbox-card{grid-template-columns:minmax(0,1fr);overflow:auto}
   .poison-dialog-image,.home-project-dialog-image{min-height:0;max-height:32vh}
+  .counseling-stage,.counseling-pillars{grid-template-columns:minmax(0,1fr)}
+  .counseling-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counseling-lightbox-media{min-height:220px;max-height:46vh;padding:12px}
+  .counseling-lightbox-media img{max-height:40vh}
   .support-form,.love-paper{transform:none}
   .love-tree-canvas{min-width:520px}
 }
@@ -687,6 +789,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .love-sender-box{padding:16px 14px}
   .love-data-summary{padding:18px 16px}
   .love-data-body{padding:0 16px 18px}
+  .counseling-gallery{grid-template-columns:minmax(0,1fr)}
+  .counseling-stage{padding:14px 12px;border-radius:20px}
+  .counseling-heading h2,.project-page-banner .counseling-heading h2{font-size:clamp(24px,6.4vw,32px);line-height:1.14}
+  .counseling-audio-bar{padding:12px 14px}
+  .counseling-audio-actions{width:100%}
+  .counseling-audio-actions button{flex:1;justify-content:center}
 }
 @media(max-width:460px){
   .game-tarot-spread{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
